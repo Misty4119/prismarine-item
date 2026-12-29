@@ -1,8 +1,10 @@
+const { isDeepStrictEqual } = require('node:util')
 const nbt = require('prismarine-nbt')
 const hashedSlotLoader = require('./lib/hashedSlot')
 
 function loader (registryOrVersion) {
   const registry = typeof registryOrVersion === 'string' ? require('prismarine-registry')(registryOrVersion) : registryOrVersion
+  const compareComponents = registry.type === 'pc' && registry.version.version >= 778
   function setComponent (item, type, data) {
     const component = { type, data }
     item.componentMap.set(type, component)
@@ -105,15 +107,16 @@ function loader (registryOrVersion) {
       } else if (item2 == null) {
         return false
       } else {
+        const sameNbt = !matchNbt || isDeepStrictEqual(item1.nbt, item2.nbt)
+        const sameComponents = !matchNbt || (compareComponents
+          ? isDeepStrictEqual(new Set(item1.components), new Set(item2.components)) &&
+            isDeepStrictEqual(new Set(item1.removedComponents), new Set(item2.removedComponents))
+          : isDeepStrictEqual(item1.components, item2.components) && isDeepStrictEqual(item1.removedComponents, item2.removedComponents))
         return (
           item1.type === item2.type &&
           item1.metadata === item2.metadata &&
           (matchStackSize ? item1.count === item2.count : true) &&
-          (matchNbt
-            ? JSON.stringify(item1.nbt) === JSON.stringify(item2.nbt) &&
-              JSON.stringify(item1.components) === JSON.stringify(item2.components) &&
-              JSON.stringify(item1.removedComponents) === JSON.stringify(item2.removedComponents)
-            : true)
+          (!matchNbt || (sameNbt && sameComponents))
         )
       }
     }

@@ -18,6 +18,7 @@
   "devDependencies": {
     "@types/node": "^25.4.0",
     "expect": "^29.1.2",
+    "minecraft-protocol": "file:../node-minecraft-protocol",
     "mocha": "^11.0.1",
     "prismarine-item": "file:.",
     "standard": "^17.0.0",
@@ -35,7 +36,9 @@
   },
   "homepage": "https://github.com/PrismarineJS/prismarine-item#readme",
   "dependencies": {
+    "minecraft-data": "^3.70.0",
     "prismarine-nbt": "^2.0.0",
-    "prismarine-registry": "^1.4.0"
+    "prismarine-registry": "^1.4.0",
+    "protodef": "^1.19.0"
   }
 }

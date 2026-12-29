@@ -10,6 +10,8 @@ See the [Prismarine contribution guide](https://github.com/PrismarineJS/mineflay
 
 The integration uses the merged [minecraft-data source](https://github.com/Misty4119/minecraft-data/commit/1d37505b338710f2f347aa00efaa48a054754b19), [node-minecraft-protocol](https://github.com/Misty4119/node-minecraft-protocol/commit/cc1bfca769d36e90f8941138c1f63144e55d3403), and [prismarine-chunk](https://github.com/Misty4119/prismarine-chunk/commit/23149f443d08aa15c4d4ddc868dfd3536c7b6110). This package does not directly depend on the latter two. CI generates minecraft-data using [node-minecraft-data runtime source](https://github.com/PrismarineJS/node-minecraft-data/commit/308134a8020139d49ceb851c97713ae15b745192) and the exact merged data checkout. Update these immutable references when advancing the integration.
 
+The local 26.4.1 integration pair is `minecraft-data` commit `72ce2fed83b05b20002284f038185f560abbea4c` and `node-minecraft-protocol` commit `6660ca3dd5c330638358e0fc28deffd22f22dbf6` (protocol 779, data version 5141). Keep these sibling-worktree revisions paired during validation; update the reference after either source changes.
+
 An isolated `npm install` may resolve older published registry data. Reproduce 26.3 with the CI checkout/prepare/install steps or Mineflayer's documented sibling vendor runtime; record the actual import path and protocol/data versions. CI runs lint before checking out the generated data runtime, then runs focused tests, TypeScript checks, and the full Mocha suite.
 
 ## Checks
