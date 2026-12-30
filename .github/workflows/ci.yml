@@ -101,7 +101,8 @@ jobs:
           protocolData: fs.realpathSync(protocolDataModule),
           dataVersion: data.version.dataVersion,
           soundAtWireId: registry.soundsArray?.[sound?.component.data.soundId],
-          potionInput: potion?.component.data,
+          effectAtWireId: registry.effectsArray?.[potion?.component.data.customEffects?.[0]?.id],
+          potionInput: JSON.parse(JSON.stringify(potion?.component.data)),
           potionOutput: potion && hash(potion.component),
           soundInput: sound?.component.data,
           soundOutput: sound && hash(sound.component)
