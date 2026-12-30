@@ -68,19 +68,25 @@ jobs:
         const fs = require('node:fs')
         const { createRequire } = require('node:module')
         const registryModule = require.resolve('prismarine-registry')
-        const registryRequire = createRequire(registryModule)
-        const dataModule = registryRequire.resolve('minecraft-data')
         const protocolModule = require.resolve('minecraft-protocol')
+        const registryRequire = createRequire(registryModule)
+        const protocolRequire = createRequire(protocolModule)
+        const dataModule = registryRequire.resolve('minecraft-data')
+        const protocolDataModule = protocolRequire.resolve('minecraft-data')
         const registry = require('prismarine-registry')('26.4.1')
         const data = registryRequire('minecraft-data')('26.4.1')
+        const protocolData = protocolRequire('minecraft-data')('26.4.1')
         assert.equal(registry.version.version, 779)
         assert.equal(registry.version.dataVersion, 5141)
         assert.equal(data.version.version, 779)
         assert.equal(data.version.dataVersion, 5141)
+        assert.equal(fs.realpathSync(protocolDataModule), fs.realpathSync(dataModule))
+        assert.equal(protocolData.version.dataVersion, 5141)
         console.log({
           registry: fs.realpathSync(registryModule),
           data: fs.realpathSync(dataModule),
           protocol: fs.realpathSync(protocolModule),
+          protocolData: fs.realpathSync(protocolDataModule),
           dataVersion: data.version.dataVersion,
           soundAtBlockStoneBreak: registry.soundsArray?.find(sound => sound.name === 'block.stone.break')
         })
