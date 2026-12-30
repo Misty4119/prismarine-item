@@ -61,6 +61,30 @@ jobs:
         git+https://github.com/Misty4119/prismarine-registry.git#69d2fb05c636a49d72df4f74213720ac80818200
         git+https://github.com/Misty4119/prismarine-nbt.git#d000915a68293299004c55b12ea4c8d6e1744f41
         ./protodef
+    - name: Verify 26.4.1 runtime provenance
+      run: |
+        node - <<'NODE'
+        const assert = require('node:assert/strict')
+        const fs = require('node:fs')
+        const { createRequire } = require('node:module')
+        const registryModule = require.resolve('prismarine-registry')
+        const registryRequire = createRequire(registryModule)
+        const dataModule = registryRequire.resolve('minecraft-data')
+        const protocolModule = require.resolve('minecraft-protocol')
+        const registry = require('prismarine-registry')('26.4.1')
+        const data = registryRequire('minecraft-data')('26.4.1')
+        assert.equal(registry.version.version, 779)
+        assert.equal(registry.version.dataVersion, 5141)
+        assert.equal(data.version.version, 779)
+        assert.equal(data.version.dataVersion, 5141)
+        console.log({
+          registry: fs.realpathSync(registryModule),
+          data: fs.realpathSync(dataModule),
+          protocol: fs.realpathSync(protocolModule),
+          dataVersion: data.version.dataVersion,
+          soundAtBlockStoneBreak: registry.soundsArray?.find(sound => sound.name === 'block.stone.break')
+        })
+        NODE
     - name: Verify protocol 777 runtime provenance
       run: |
         node - <<'NODE'
