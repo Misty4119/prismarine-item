@@ -67,7 +67,6 @@ jobs:
         const assert = require('node:assert/strict')
         const fs = require('node:fs')
         const { createRequire } = require('node:module')
-        const { gunzipSync } = require('node:zlib')
         const registryModule = require.resolve('prismarine-registry')
         const protocolModule = require.resolve('minecraft-protocol')
         const registryRequire = createRequire(registryModule)
@@ -83,29 +82,13 @@ jobs:
         assert.equal(data.version.dataVersion, 5141)
         assert.equal(fs.realpathSync(protocolDataModule), fs.realpathSync(dataModule))
         assert.equal(protocolData.version.dataVersion, 5141)
-        const protocol = require('minecraft-protocol')
-        const rows = JSON.parse(gunzipSync(fs.readFileSync(require.resolve('./test/components26-oracle.json.gz')))).rows
-        const proto = protocol.createDeserializer({ version: '26.4.1', state: 'play' }).proto
-        const components = rows.map(([hex, hash]) => ({
-          component: proto.read(Buffer.from(hex, 'hex'), 0, 'SlotComponent', {}).value,
-          hash
-        }))
-        const Item = require('./')(registry)
-        const hash = component => Item.toHashedNotch(Item.fromNotch({ itemId: 1, itemCount: 1, components: [component], removeComponents: [] })).components
-        const potion = components.find(value => value.component.type === 'potion_contents' && value.hash === -433029267)
-        const sound = components.find(value => value.component.type === 'break_sound' && value.hash === 123447120)
         console.log({
           registry: fs.realpathSync(registryModule),
           data: fs.realpathSync(dataModule),
           protocol: fs.realpathSync(protocolModule),
           protocolData: fs.realpathSync(protocolDataModule),
-          dataVersion: data.version.dataVersion,
-          soundAtWireId: registry.soundsArray?.[sound?.component.data.soundId],
-          effectAtWireId: registry.effectsArray?.[potion?.component.data.customEffects?.[0]?.id],
-          potionInput: JSON.parse(JSON.stringify(potion?.component.data)),
-          potionOutput: potion && hash(potion.component),
-          soundInput: sound?.component.data,
-          soundOutput: sound && hash(sound.component)
+          protocolVersion: registry.version.version,
+          dataVersion: data.version.dataVersion
         })
         NODE
     - name: Verify protocol 777 runtime provenance
