@@ -60,7 +60,8 @@ jobs:
         git+https://github.com/Misty4119/node-minecraft-protocol.git#6334e2fb915b105be7c97c8b02ee114680fff964
         git+https://github.com/Misty4119/prismarine-registry.git#69d2fb05c636a49d72df4f74213720ac80818200
         git+https://github.com/Misty4119/prismarine-nbt.git#d000915a68293299004c55b12ea4c8d6e1744f41
-        ./protodef    - name: Verify protocol 777 runtime provenance
+        ./protodef
+    - name: Verify protocol 777 runtime provenance
       run: |
         node - <<'NODE'
         const assert = require('node:assert/strict')
