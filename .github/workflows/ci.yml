@@ -46,8 +46,8 @@ jobs:
         npm install
         npm run prepare
       working-directory: node-mcdata
-    - name: Install exact minecraft-data runtime
-      run: npm install --no-save --package-lock=false ./node-mcdata
+    - name: Install exact Minecraft data and protocol runtimes
+      run: npm install --no-save --package-lock=false ./node-mcdata git+https://github.com/Misty4119/node-minecraft-protocol.git#6334e2fb915b105be7c97c8b02ee114680fff964
     - name: Verify protocol 777 runtime provenance
       run: |
         node - <<'NODE'
