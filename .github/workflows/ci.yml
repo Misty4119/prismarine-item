@@ -46,8 +46,14 @@ jobs:
         npm install
         npm run prepare
       working-directory: node-mcdata
-    - name: Install exact Minecraft data and protocol runtimes
-      run: npm install --no-save --package-lock=false ./node-mcdata git+https://github.com/Misty4119/node-minecraft-protocol.git#6334e2fb915b105be7c97c8b02ee114680fff964 git+https://github.com/Misty4119/prismarine-registry.git#69d2fb05c636a49d72df4f74213720ac80818200 git+https://github.com/Misty4119/prismarine-nbt.git#d000915a68293299004c55b12ea4c8d6e1744f41 git+https://github.com/Misty4119/node-protodef.git#deac5cc2f548a65edebf7dac7e946f7f1f620e07
+    - name: Check out the pinned ProtoDef runtime
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        repository: Misty4119/node-protodef
+        ref: deac5cc2f548a65edebf7dac7e946f7f1f620e07
+        submodules: recursive
+        path: protodef    - name: Install exact Minecraft data and protocol runtimes
+      run: npm install --no-save --package-lock=false ./node-mcdata git+https://github.com/Misty4119/node-minecraft-protocol.git#6334e2fb915b105be7c97c8b02ee114680fff964 git+https://github.com/Misty4119/prismarine-registry.git#69d2fb05c636a49d72df4f74213720ac80818200 git+https://github.com/Misty4119/prismarine-nbt.git#d000915a68293299004c55b12ea4c8d6e1744f41 ./protodef
     - name: Verify protocol 777 runtime provenance
       run: |
         node - <<'NODE'
